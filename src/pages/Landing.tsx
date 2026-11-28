@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowLeftRight, ArrowRight, BookOpen, CalendarClock, Code2, Coins, Landmark, Layers, Link2, Lock, Send, ShieldCheck, Split, Waypoints, type LucideIcon } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, BookOpen, CalendarClock, Code2, Coins, Github, Landmark, Layers, Link2, Lock, Send, ShieldCheck, Split, Waypoints, type LucideIcon } from 'lucide-react'
 import { LogoMark, Wordmark } from '@/components/Logo'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { CHAIN_FACTS } from '@/paymesh/chain'
@@ -78,6 +78,32 @@ function usePrefetch() {
   }, [])
 }
 
+const GITHUB_URL = 'https://github.com/opshuvo/PayMesh'
+const X_URL = 'https://x.com/paymeshxyz'
+
+function XMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  )
+}
+
+const socialBtn = 'inline-flex h-11 w-11 items-center justify-center rounded-lg text-pm-muted hover:bg-pm-text/5 hover:text-pm-text'
+
+function SocialLinks({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-center gap-1 ${className}`}>
+      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="PayMesh on GitHub" className={socialBtn}>
+        <Github className="h-5 w-5" />
+      </a>
+      <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="PayMesh on X (official)" className={socialBtn}>
+        <XMark className="h-[18px] w-[18px]" />
+      </a>
+    </div>
+  )
+}
+
 const primaryBtn = 'btn-primary inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold'
 const ghostBtn = 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-pm-line bg-pm-panel px-6 text-sm font-semibold text-pm-text hover:bg-pm-text/5'
 
@@ -105,6 +131,7 @@ export default function Landing() {
             </Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
+            <SocialLinks className="hidden sm:flex" />
             <ThemeToggle />
             <Link to="/dashboard" className={`${primaryBtn} !min-h-[44px] !px-4`}>
               Launch app
@@ -272,7 +299,8 @@ export default function Landing() {
             <LogoMark size={24} />
             <Wordmark className="text-base" />
           </div>
-          <p className="max-w-3xl text-sm leading-relaxed text-pm-muted">{FOOTER_NOTE}</p>
+          <p className="max-w-3xl flex-1 text-sm leading-relaxed text-pm-muted">{FOOTER_NOTE}</p>
+          <SocialLinks className="shrink-0 md:-mr-3" />
         </div>
       </footer>
     </div>

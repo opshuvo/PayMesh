@@ -10,6 +10,7 @@ Built with [Arc Studio](https://studio.arc.io)
 
 - Dashboard with 24 hour volume, payment counts, settlement time and a recent transactions list, all built from verified USDC settlements
 - Landing page at `/` and full documentation at `/docs` with search, loading without any wallet code
+- GitHub and official X links in the landing page header and footer
 - The app itself lives at `/dashboard` and the pages under it
 - Light and dark theme, switchable from the header or Settings
 - Built-in token swap for USDC, EURC and cirBTC on Arc, powered by Circle's swap aggregator (Circle App Kit), with live quotes, slippage control and wallet-signed execution
