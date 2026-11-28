@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens. Values are "r g b" so Tailwind can apply opacity (bg-pm-text/5). */
+:root {
+  --pm-bg: 245 245 242;
+  --pm-panel: 255 255 255;
+  --pm-deep: 255 255 255;
+  --pm-line: 225 225 218;
+  --pm-text: 22 24 29;
+  --pm-muted: 104 108 120;
+  --pm-accent: 67 56 202;
+  --pm-accent-strong: 55 48 163;
+  --pm-on-accent: 255 255 255;
+  --pm-teal: 13 124 114;
+  --pm-good: 21 128 61;
+  --pm-warn: 161 98 7;
+  --pm-bad: 185 28 28;
+}
+
+.dark {
+  --pm-bg: 12 13 17;
+  --pm-panel: 20 22 29;
+  --pm-deep: 24 26 34;
+  --pm-line: 41 44 56;
+  --pm-text: 236 238 243;
+  --pm-muted: 139 144 162;
+  --pm-accent: 129 140 248;
+  --pm-accent-strong: 165 180 252;
+  --pm-on-accent: 12 14 30;
+  --pm-teal: 45 212 191;
+  --pm-good: 74 222 128;
+  --pm-warn: 250 204 21;
+  --pm-bad: 248 113 113;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: rgb(var(--pm-text));
+  background-color: rgb(var(--pm-bg));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* No motion anywhere: no transitions, no keyframes, no smooth scrolling. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--pm-line));
+  border-radius: 10px;
+  border: 2px solid rgb(var(--pm-bg));
+}
+
+@layer base {
+  /* Grid items default to min-width:auto, so one long address or chart can stretch a whole column past the screen. */
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+@layer components {
+  /* Flat card surface. Named "glass" for historical reasons; it is a plain bordered panel now. */
+  .glass {
+    background: rgb(var(--pm-panel));
+    border: 1px solid rgb(var(--pm-line));
+  }
+  .gradient-text {
+    color: rgb(var(--pm-accent));
+  }
+  .btn-primary {
+    background: rgb(var(--pm-accent));
+    color: rgb(var(--pm-on-accent));
+  }
+  .btn-primary:hover {
+    background: rgb(var(--pm-accent-strong));
+  }
+  .nav-active {
+    background: rgb(var(--pm-accent) / 0.12);
+    color: rgb(var(--pm-text));
+    box-shadow: inset 3px 0 0 rgb(var(--pm-accent));
+  }
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(var(--pm-muted));
+    font-weight: 600;
+  }
+  .input {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 10px;
+    padding: 0 14px;
+    background: rgb(var(--pm-bg));
+    border: 1px solid rgb(var(--pm-line));
+    color: rgb(var(--pm-text));
+    outline: none;
+    font-size: 15px;
+  }
+  .input:focus {
+    border-color: rgb(var(--pm-accent));
+    box-shadow: 0 0 0 3px rgb(var(--pm-accent) / 0.18);
+  }
+  .input::placeholder {
+    color: rgb(var(--pm-muted) / 0.7);
+  }
+  select.input option {
+    background: rgb(var(--pm-panel));
+    color: rgb(var(--pm-text));
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Taps respond at once: no double-tap zoom delay on controls. */
+a,
+button,
+input,
+select,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* Overview surfaces: soft lavender glass in light theme, deep indigo in dark theme. */
+.ov-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4ff 100%);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: 0 14px 28px -20px rgb(79 70 229 / 0.55), 0 0 0 1px rgb(99 102 241 / 0.08);
+}
+.dark .ov-tile {
+  background: linear-gradient(180deg, rgb(var(--pm-panel)) 0%, #181a38 100%);
+  border-color: rgb(255 255 255 / 0.07);
+  box-shadow: 0 14px 28px -20px rgb(0 0 0 / 0.7);
+}
+/* Quick actions (Send, Receive, Swap, Bridge): flat panels, stacked on phones and tablets, side by side on wide screens. */
+.act-tile {
+  display: flex;
+  min-height: 108px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 4px;
+  border-radius: 16px;
+  text-align: center;
+  background: rgb(var(--pm-panel));
+  border: 1px solid rgb(var(--pm-line));
+}
+.act-tile:hover {
+  border-color: rgb(var(--pm-accent) / 0.55);
+}
+.act-tile:active {
+  background: rgb(var(--pm-accent) / 0.08);
+  transform: scale(0.97);
+}
+.act-tile:focus-visible {
+  outline: 2px solid rgb(var(--pm-accent));
+  outline-offset: 2px;
+}
+.act-badge {
+  display: grid;
+  height: 52px;
+  width: 52px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 14px;
+  color: rgb(var(--pm-accent));
+  background: rgb(var(--pm-accent) / 0.12);
+}
+@media (min-width: 1280px) {
+  .act-tile {
+    min-height: 88px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    text-align: left;
+  }
+}
+
+.ov-hub {
+  background: radial-gradient(120% 140% at 100% 100%, #3b3fd8 0%, rgb(59 63 216 / 0) 55%), linear-gradient(120deg, #070b24 0%, #0b1038 60%, #101655 100%);
+}
