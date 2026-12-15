@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useActivity } from '@/paymesh/activityContext'
 import { SOURCE_LABELS } from '@/paymesh/contracts'
-import { decodeCategory, fmtCompactUsdc, fmtUsdc, shortAddress } from '@/paymesh/format'
+import { decodeCategory, fmtCompactUsdc, fmtUsdc } from '@/paymesh/format'
 import { DAY, bucketize, sumBy, totalsBetween, uniqueWallets } from '@/paymesh/metrics'
 import { BarChart } from '@/components/charts'
 import { useNow } from '@/paymesh/useNow'
@@ -57,8 +57,7 @@ export default function Analytics() {
     const labels = Array.from({ length: 7 }, (_, i) => new Date((start + (i + 0.5) * DAY) * 1000).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }))
     const bySource = sumBy(week, (s) => SOURCE_LABELS[s.source] ?? 'Other').map((x) => ({ label: x.key, volume: x.volume, count: x.count }))
     const byCategory = sumBy(week, (s) => decodeCategory(s.category)).map((x) => ({ label: x.key, volume: x.volume, count: x.count }))
-    const received = sumBy(week, (s) => s.to).slice(0, 5).map((x) => ({ label: shortAddress(x.key), volume: x.volume, count: x.count }))
-    return { totals, days, labels, bySource, byCategory, received, wallets: uniqueWallets(week) }
+    return { totals, days, labels, bySource, byCategory, wallets: uniqueWallets(week) }
   }, [settlements, nowSec])
 
   const loading = deployed && status !== 'ready' && settlements.length === 0
@@ -104,10 +103,9 @@ export default function Analytics() {
               </div>
             </Card>
           </div>
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid gap-5 lg:grid-cols-2">
             <Breakdown title="By payment type" items={data.bySource} />
             <Breakdown title="By category" items={data.byCategory} />
-            <Breakdown title="Top recipients" items={data.received} />
           </div>
           <p className="text-xs text-pm-muted">
             Indexed from block {windowStart?.toLocaleString('en-US') ?? '...'} to {head?.toLocaleString('en-US') ?? '...'}.

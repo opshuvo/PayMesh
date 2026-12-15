@@ -1,18 +1,12 @@
 import { useMemo, useState } from 'react'
 import { useAccount } from 'wagmi'
 import { Download } from 'lucide-react'
-import { useActivity } from '@/paymesh/activityContext'
-import { SOURCE_LABELS } from '@/paymesh/contracts'
-import { decodeCategory } from '@/paymesh/format'
-import { formatUsdc } from '@/onchain-money'
-import { FeedRow } from '@/components/TransactionFeed'
 import { WalletTxRow } from '@/components/WalletTxRow'
 import { addressUrl } from '@/paymesh/chain'
 import { useNow } from '@/paymesh/useNow'
 import { useWalletHistory, type WalletTx } from '@/paymesh/walletHistory'
 import { Button, Card, EmptyState, NotDeployed, PageHeader, Skeleton } from '@/components/ui'
 
-type Tab = 'mine' | 'network'
 type Filter = 'all' | 'payments' | 'swaps' | 'sent' | 'received' | 'approvals'
 
 const FILTERS: Array<{ value: Filter; label: string }> = [
@@ -110,100 +104,14 @@ function MyTransactions({ address }: { address: `0x${string}` }) {
   )
 }
 
-/** Every verified PayMesh payment on the network. */
-function NetworkPayments({ address }: { address?: `0x${string}` }) {
-  const { settlements, status, deployed, error } = useActivity()
-  const now = useNow(5_000)
-  const [source, setSource] = useState('all')
-  const [shown, setShown] = useState(25)
-  const rows = useMemo(() => settlements.filter((s) => source === 'all' || String(s.source) === source), [settlements, source])
-  const loading = deployed && status !== 'ready' && status !== 'error' && settlements.length === 0
-
-  const exportCsv = () => {
-    const header = 'time_utc,tx_hash,from,to,amount_usdc,category,type\n'
-    const lines = rows.map((s) => [s.timestamp ? new Date(s.timestamp * 1000).toISOString() : '', s.txHash, s.from, s.to, formatUsdc(s.amount), decodeCategory(s.category), SOURCE_LABELS[s.source] ?? s.source].join(','))
-    const url = URL.createObjectURL(new Blob([header + lines.join('\n')], { type: 'text/csv' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'paymesh-network-payments.csv'
-    a.click()
-    URL.revokeObjectURL(url)
-  }
-
-  return (
-    <Card className="overflow-hidden">
-      <div className="flex flex-wrap items-center gap-2 border-b border-pm-line/60 p-3">
-        <select className="input !min-h-[40px] !w-auto" value={source} onChange={(e) => setSource(e.target.value)} aria-label="Filter by payment type">
-          <option value="all" className="bg-pm-deep">
-            All types
-          </option>
-          {SOURCE_LABELS.map((l, i) => (
-            <option key={l} value={i} className="bg-pm-deep">
-              {l}
-            </option>
-          ))}
-        </select>
-        <Button variant="ghost" onClick={exportCsv} disabled={rows.length === 0} className="ml-auto !min-h-[40px]">
-          <Download className="h-4 w-4" /> Export CSV
-        </Button>
-      </div>
-      {loading ? (
-        <div className="space-y-3 p-4">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-16 w-full" />
-          ))}
-        </div>
-      ) : rows.length === 0 ? (
-        <EmptyState title={!deployed ? 'No contracts configured' : error && settlements.length === 0 ? 'Network unavailable' : 'Nothing matches yet'} body="Verified payments appear here as they settle." />
-      ) : (
-        <>
-          <ul className="divide-y divide-pm-line/60">
-            {rows.slice(0, shown).map((s) => (
-              <FeedRow key={s.id} s={s} me={address} now={now} />
-            ))}
-          </ul>
-          {shown < rows.length && (
-            <div className="p-4 text-center">
-              <Button variant="ghost" onClick={() => setShown((n) => n + 25)}>
-                Load more ({rows.length - shown} remaining)
-              </Button>
-            </div>
-          )}
-        </>
-      )}
-    </Card>
-  )
-}
-
 export default function ActivityPage() {
   const { address } = useAccount()
-  const [tab, setTab] = useState<Tab | null>(null)
-  const active: Tab = tab ?? (address ? 'mine' : 'network')
 
   return (
     <div>
-      <PageHeader
-        title="Activity"
-        subtitle={active === 'mine' ? 'Every transaction of your connected wallet, each as its own row.' : 'Verified PayMesh payments from all wallets, read from onchain events.'}
-      />
+      <PageHeader title="Activity" subtitle="Every transaction of your connected wallet, each as its own row." />
       <NotDeployed />
-      <div className="mb-3 flex gap-2" role="tablist" aria-label="Activity view">
-        <button role="tab" aria-selected={active === 'mine'} onClick={() => setTab('mine')} className={tabClass(active === 'mine')}>
-          My transactions
-        </button>
-        <button role="tab" aria-selected={active === 'network'} onClick={() => setTab('network')} className={tabClass(active === 'network')}>
-          Network payments
-        </button>
-      </div>
-      {active === 'mine' ? (
-        address ? (
-          <MyTransactions address={address} />
-        ) : (
-          <EmptyState title="Connect your wallet" body="Connect a wallet to see all of its transactions: payments, swaps, approvals and transfers." />
-        )
-      ) : (
-        <NetworkPayments address={address} />
-      )}
+      {address ? <MyTransactions address={address} /> : <EmptyState title="Connect your wallet" body="Connect a wallet to see all of its transactions: payments, swaps, approvals and transfers." />}
     </div>
   )
 }

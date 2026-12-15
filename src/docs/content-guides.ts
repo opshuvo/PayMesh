@@ -385,7 +385,7 @@ export function guideDocs(): DocPage[] {
           title: 'Where the data comes from',
           blocks: [
             { t: 'p', text: 'Volume, counts and the transaction feed are built from `Settled` events read from the chain. Nothing is estimated or simulated. The dashboard shows how far the app has read, and says so while it is still catching up.' },
-            { t: 'p', text: 'When your wallet is connected, the Overview shows **Your transactions** and [Activity](/activity) opens on **My transactions**. That list is your own wallet history from the Arc block explorer: payments, swaps, approvals and plain transfers, each transaction as its own row, with filters, an export and a Load older button. Network payments, the second tab, shows verified PayMesh payments from every wallet. The bell in the top bar lists the same transactions for your wallet, newest first, and shows a count of new ones since you last opened it.'.replace(/\*\*/g, '') },
+            { t: 'p', text: 'When your wallet is connected, the Overview shows **Your transactions** and [Activity](/activity) lists them. That list is your own wallet history from the Arc block explorer: payments, swaps, approvals and plain transfers, each transaction as its own row, with filters, an export and a Load older button. The bell in the top bar lists the same transactions for your wallet, newest first, and shows a count of new ones since you last opened it.'.replace(/\*\*/g, '') },
           ],
         },
         {

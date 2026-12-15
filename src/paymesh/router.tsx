@@ -65,7 +65,10 @@ export function useSearch(): URLSearchParams {
 }
 
 /** Landing page and documentation render without any wallet code. */
-export const isPublicPath = (path: string) => path === '/' || path === '/docs' || path.startsWith('/docs/')
+export const isPublicPath = (path: string) => path === '/' || path === '/docs' || path.startsWith('/docs/') || isLegalPath(path)
+
+/** Terms of Service and Privacy Policy. */
+export const isLegalPath = (path: string) => path === '/terms' || path === '/privacy'
 
 export function navigate(to: string) {
   if (to === window.location.pathname + window.location.search + window.location.hash) return
