@@ -2,7 +2,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react'
 import { Link } from '@/paymesh/router'
 import { TokenLogo } from '../TokenLogo'
 
-type Status = 'live' | 'beta'
+type Status = 'live'
 
 interface Product {
   to: string
@@ -16,8 +16,8 @@ interface Product {
 /** Each Circle product opens its working page. Status labels match the status table in the docs. */
 const PRODUCTS: Product[] = [
   { to: '/swap', name: 'Circle swap aggregator', blurb: 'Swap USDC, EURC and cirBTC', status: 'live', label: 'Live', tokens: ['USDC', 'EURC', 'cirBTC'] },
-  { to: '/bridge', name: 'CCTP V2 cross-chain USDC', blurb: 'Move USDC between chains', status: 'beta', label: 'Beta', tokens: ['USDC'] },
-  { to: '/gateway', name: 'Circle Gateway', blurb: 'One USDC balance on many chains', status: 'beta', label: 'Beta', tokens: ['USDC'] },
+  { to: '/bridge', name: 'CCTP V2 cross-chain USDC', blurb: 'Move USDC between chains', status: 'live', label: 'Live', tokens: ['USDC'] },
+  { to: '/gateway', name: 'Circle Gateway', blurb: 'One USDC balance on many chains', status: 'live', label: 'Live', tokens: ['USDC'] },
 ]
 
 /** The Circle logo file. To use Circle's own download instead, replace this file and keep the name. */

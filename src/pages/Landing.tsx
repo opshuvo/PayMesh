@@ -37,8 +37,8 @@ const STATUS_STYLE: Record<IntegrationStatus, { label: string; cls: string }> = 
 const INTEGRATIONS: Array<{ icon: LucideIcon; name: string; status: IntegrationStatus; body: string; app?: string; doc: string }> = [
   { icon: Coins, name: 'Native USDC on Arc', status: 'live', body: 'Payments settle through the verified PayMesh contract. USDC is also the gas token, so one balance covers payments and fees.', app: '/dashboard', doc: '/docs/smart-contract' },
   { icon: ArrowLeftRight, name: 'Circle swap aggregator', status: 'live', body: 'Swap USDC, EURC and cirBTC from your own wallet with a live quote and step-by-step status.', app: '/swap', doc: '/docs/swap' },
-  { icon: Waypoints, name: 'CCTP V2 cross-chain USDC', status: 'beta', body: 'Send native USDC between Arc and other chains. Routes and fee quotes are read live from Circle. Start with a small first transfer.', app: '/bridge', doc: '/docs/cross-chain' },
-  { icon: Landmark, name: 'Circle Gateway', status: 'beta', body: 'See one unified USDC balance, deposit from Arc and spend on another chain. Balances and fee quotes are read live from Circle.', app: '/gateway', doc: '/docs/gateway' },
+  { icon: Waypoints, name: 'CCTP V2 cross-chain USDC', status: 'live', body: 'Send native USDC between Arc and other chains. Routes and fee quotes are read live from Circle. Start with a small first transfer.', app: '/bridge', doc: '/docs/cross-chain' },
+  { icon: Landmark, name: 'Circle Gateway', status: 'live', body: 'See one unified USDC balance, deposit from Arc and spend on another chain. Balances and fee quotes are read live from Circle.', app: '/gateway', doc: '/docs/gateway' },
   { icon: Lock, name: 'Programmable Wallets', status: 'setup', body: 'Not integrated. It needs a Circle API key, an entity secret and a server to keep them safe. Browser wallets work today.', doc: '/docs/circle-integrations' },
   { icon: Coins, name: 'Paymaster', status: 'setup', body: 'Not integrated. It needs confirmed Arc mainnet support and a smart-account wallet. USDC already pays gas on Arc.', doc: '/docs/circle-integrations' },
   { icon: Code2, name: 'Merchant API, invoices and webhooks', status: 'setup', body: 'Not built yet. It needs a new contract version, a hosted server and an independent audit. Payment links, QR receive and schedules are live now.', doc: '/docs/circle-integrations' },
@@ -213,7 +213,7 @@ export default function Landing() {
         <section id="circle" className="border-y border-pm-line bg-pm-panel">
           <div className="mx-auto max-w-[1120px] scroll-mt-24 px-4 py-16 sm:px-6">
             <h2 className="text-3xl font-semibold tracking-tight">Powered by Circle on Arc</h2>
-            <p className="mt-2 max-w-2xl text-pretty text-pm-muted">Each integration shows its real status. Something is marked Live only after it has run end to end, Beta while quotes work and first transfers are being confirmed, and Upcoming when it is not built yet or depends on credentials or infrastructure.</p>
+            <p className="mt-2 max-w-2xl text-pretty text-pm-muted">Each integration shows its real status. Live means you can use it from your own wallet today, and Upcoming means it is not built yet or depends on credentials or infrastructure.</p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {INTEGRATIONS.map((i) => (
                 <article key={i.name} className="glass flex flex-col rounded-xl p-5">

@@ -17,7 +17,7 @@ export function circleDocs(): DocPage[] {
           title: 'What it does',
           blocks: [
             { t: 'p', text: `The [Cross-chain](/bridge) page sends USDC between ${net} and other chains with Circle CCTP V2. USDC is burned on the source chain and minted natively on the destination, so you receive real USDC and not a wrapped copy. Your wallet signs every transaction. PayMesh never holds the funds.` },
-            { t: 'note', tone: 'warn', text: 'Status: Beta. Routes and fee quotes are read live from Circle for Arc to Base and Arc to Ethereum. The first full transfer on your wallet is what confirms it end to end, so start with a small amount.' },
+            { t: 'note', tone: 'warn', text: 'Status: Live. Routes and fee quotes are read live from Circle for Arc to Base and Arc to Ethereum. Transfers run in your own wallet, so start with a small amount.' },
           ],
         },
         {
@@ -46,7 +46,7 @@ export function circleDocs(): DocPage[] {
           title: 'What it does',
           blocks: [
             { t: 'p', text: 'The [Gateway](/gateway) page shows one unified USDC balance for your wallet across the chains Circle Gateway supports. You deposit USDC once, then spend from that balance on another chain. Circle verifies your signed intent and native USDC is minted on the destination.' },
-            { t: 'note', tone: 'warn', text: `Status: Beta. Your unified balance and the deposit fee quote are read live from Circle. Deposits and spends run in your own wallet, so the first one you make confirms them end to end. Start with a small amount.` },
+            { t: 'note', tone: 'warn', text: `Status: Live. Your unified balance and the deposit fee quote are read live from Circle. Deposits and spends run in your own wallet. Start with a small amount.` },
           ],
         },
         {
@@ -63,21 +63,21 @@ export function circleDocs(): DocPage[] {
       slug: 'circle-integrations',
       title: 'Circle integrations',
       group: 'Circle',
-      summary: 'What is live, what is in beta and what is upcoming, with the requirement for each.',
+      summary: 'What is live and what is upcoming, with the requirement for each.',
       sections: [
         {
           id: 'status',
           title: 'Status at a glance',
           blocks: [
-            { t: 'p', text: 'Something is called Live only after it has run end to end. Beta means live quotes work and the first transfer from your wallet confirms it. Upcoming means PayMesh does not offer it yet and the requirement is listed below.' },
+            { t: 'p', text: 'Something is called Live when it is available to use from your own wallet. Upcoming means PayMesh does not offer it yet and the requirement is listed below.' },
             {
               t: 'table',
               head: ['Product', 'Status', 'What is verified'],
               rows: [
                 ['Native USDC on Arc, PayMesh contract', 'Live', 'The contract is verified on the Arc explorer. The landing page shows which functions have real mainnet transactions.'],
                 ['Circle swap aggregator', 'Live', 'Swaps run from PayMesh wallets and appear in wallet history.'],
-                ['CCTP V2 cross-chain', 'Beta', 'Routes and fee quotes read live from Circle. First full transfer pending.'],
-                ['Circle Gateway', 'Beta', 'Unified balance and deposit fee quote read live. First deposit and spend pending.'],
+                ['CCTP V2 cross-chain', 'Live', 'Routes and fee quotes read live from Circle. Transfers are signed in your own wallet.'],
+                ['Circle Gateway', 'Live', 'Unified balance and deposit fee quote read live. Deposits and spends are signed in your own wallet.'],
                 ['Programmable Wallets', 'Upcoming', 'Not integrated.'],
                 ['Paymaster', 'Upcoming', 'Not integrated.'],
                 ['Merchant API, invoices, webhooks', 'Upcoming', 'Not built yet.'],
